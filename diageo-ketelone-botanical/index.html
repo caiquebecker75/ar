@@ -31,7 +31,7 @@
   .idade-in { background: var(--paper); color: var(--ink); border-radius: 22px; padding: 32px 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
   .idade-in .ey { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink2); margin: 0 0 14px; }
   .idade-in h2 { font: 500 22px/1.3 Lexend, system-ui, sans-serif; margin: 0 0 22px; }
-  .idade-in .bts { display: flex; gap: 12px; justify-content: center; }
+  .idade-in .bts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .idade-in button { font: 500 16px Lexend, system-ui, sans-serif; border-radius: 999px; padding: 13px 26px; border: 1.5px solid var(--ink); cursor: pointer; }
   .idade-in .sim { background: var(--ink); color: var(--paper); }
   .idade-in .nao { background: transparent; color: var(--ink); }
@@ -39,7 +39,9 @@
   .idade-in .neg { display: none; font-size: 16px; margin: 0; }
   .idade.recusou .bts, .idade.recusou h2 { display: none; }
   .idade.recusou .neg { display: block; }
-  .idade [data-l] { display: none; } .idade.pt [data-l=pt], .idade.en [data-l=en] { display: inline; }
+  /* português na frente (a página é em português); inglês em linha menor para quem não lê português */
+  .idade [data-l=en] { display: block; font: 400 13px/1.4 Lexend, system-ui, sans-serif; color: var(--ink2); margin-top: 6px; }
+  .idade .bts [data-l=en] { display: none; }
 </style>
 <script>(function(){try{var t=+localStorage.getItem('ko-idade');if(t&&Date.now()-t<2592e6)document.documentElement.classList.add('idade-ok')}catch(e){}})()</script>
 <script>(function(){if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);var u=navigator.userAgent,m=/Android|iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);document.documentElement.classList.add(m?'is-mobile':'is-desktop')})()</script>
@@ -62,13 +64,12 @@
   <div class="idade-in">
     <p class="ey">Ketel One Botanical</p>
     <h2 id="idade-t"><span data-l="pt">Este conteúdo é para maiores de idade. Você tem 18 anos ou mais?</span><span data-l="en">This content is for adults. Are you of legal drinking age in your country?</span></h2>
-    <div class="bts"><button type="button" class="sim"><span data-l="pt">Sim, tenho</span><span data-l="en">Yes, I am</span></button><button type="button" class="nao"><span data-l="pt">Não</span><span data-l="en">No</span></button></div>
+    <div class="bts"><button type="button" class="sim"><span data-l="pt">Sim, tenho 18 anos ou mais</span><span data-l="en">Yes</span></button><button type="button" class="nao"><span data-l="pt">Não</span><span data-l="en">No</span></button></div>
     <p class="neg"><span data-l="pt">Este conteúdo está disponível apenas para maiores de 18 anos.</span><span data-l="en">This content is only available to adults of legal drinking age.</span></p>
     <p class="leg"><span data-l="pt">Aprecie com moderação. Venda proibida para menores de 18 anos.</span><span data-l="en">Enjoy responsibly. Not for sale to minors.</span></p>
   </div>
 </div>
 <script>(function(){var g=document.getElementById('idade'),r=document.documentElement,m=document.querySelector('main.app');
-g.classList.add(/^pt/i.test(navigator.language||'')?'pt':'en');
 if(r.classList.contains('idade-ok'))return; if(m)m.inert=true; g.querySelector('.sim').focus();
 g.querySelector('.sim').addEventListener('click',function(){try{localStorage.setItem('ko-idade',Date.now())}catch(e){}r.classList.add('idade-ok');if(m)m.inert=false});
 g.querySelector('.nao').addEventListener('click',function(){g.classList.add('recusou')});})()</script>
