@@ -25,7 +25,23 @@
   .modelos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(168px, 1fr); max-width: none; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .modelos::-webkit-scrollbar { display: none; }
   @media (min-width: 900px) { .is-desktop .modelos { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; max-width: 520px; } }
+  /* confirmação de idade (código de marketing responsável): nada da página é usado antes do "sim" */
+  .idade { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(14, 17, 16, .92); font-family: Lexend, system-ui, sans-serif; }
+  html.idade-ok .idade { display: none; }
+  .idade-in { background: var(--paper); color: var(--ink); border-radius: 22px; padding: 32px 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+  .idade-in .ey { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink2); margin: 0 0 14px; }
+  .idade-in h2 { font: 500 22px/1.3 Lexend, system-ui, sans-serif; margin: 0 0 22px; }
+  .idade-in .bts { display: flex; gap: 12px; justify-content: center; }
+  .idade-in button { font: 500 16px Lexend, system-ui, sans-serif; border-radius: 999px; padding: 13px 26px; border: 1.5px solid var(--ink); cursor: pointer; }
+  .idade-in .sim { background: var(--ink); color: var(--paper); }
+  .idade-in .nao { background: transparent; color: var(--ink); }
+  .idade-in .leg { font-size: 12px; color: var(--ink2); margin: 22px 0 0; line-height: 1.5; }
+  .idade-in .neg { display: none; font-size: 16px; margin: 0; }
+  .idade.recusou .bts, .idade.recusou h2 { display: none; }
+  .idade.recusou .neg { display: block; }
+  .idade [data-l] { display: none; } .idade.pt [data-l=pt], .idade.en [data-l=en] { display: inline; }
 </style>
+<script>(function(){try{var t=+localStorage.getItem('ko-idade');if(t&&Date.now()-t<2592e6)document.documentElement.classList.add('idade-ok')}catch(e){}})()</script>
 <script>(function(){if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);var u=navigator.userAgent,m=/Android|iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);document.documentElement.classList.add(m?'is-mobile':'is-desktop')})()</script>
 <script type="module" src="../vendor/model-viewer.min.js"></script>
 <script defer src="../vendor/qrcode.min.js"></script>
@@ -37,11 +53,25 @@
   {"id": "p02", "nome": "Display Garrafa · versão maior", "alt": "Display Garrafa versão maior Ketel One Botanical em 3D", "src": "p02.glb?v=1", "ios": "p02.usdz?v=1", "poster": "p02-poster.webp?v=1"},
   {"id": "p03", "nome": "Display de chão em polionda", "alt": "Display de chão em polionda Ketel One Botanical em 3D", "src": "p03.glb?v=1", "ios": "p03.usdz?v=1", "poster": "p03-poster.webp?v=1"},
   {"id": "p04", "nome": "Glorifier de balcão", "alt": "Glorifier de balcão Ketel One Botanical em 3D", "src": "p04.glb?v=1", "ios": "p04.usdz?v=1", "poster": "p04-poster.webp?v=1"},
-  {"id": "p05", "nome": "Kit gôndola · faixa + stoppers", "alt": "Kit gôndola Ketel One Botanical em 3D", "src": "p05.glb?v=1", "ios": "p05.usdz?v=1", "poster": "p05-poster.webp?v=1"}
+  {"id": "p05", "nome": "Kit gôndola · faixa + stoppers", "alt": "Kit gôndola Ketel One Botanical em 3D", "src": "p05.glb?v=2", "ios": "p05.usdz?v=2", "poster": "p05-poster.webp?v=2"}
 ]
 </script>
 </head>
 <body>
+<div class="idade" id="idade" role="dialog" aria-modal="true" aria-labelledby="idade-t">
+  <div class="idade-in">
+    <p class="ey">Ketel One Botanical</p>
+    <h2 id="idade-t"><span data-l="pt">Este conteúdo é para maiores de idade. Você tem 18 anos ou mais?</span><span data-l="en">This content is for adults. Are you of legal drinking age in your country?</span></h2>
+    <div class="bts"><button type="button" class="sim"><span data-l="pt">Sim, tenho</span><span data-l="en">Yes, I am</span></button><button type="button" class="nao"><span data-l="pt">Não</span><span data-l="en">No</span></button></div>
+    <p class="neg"><span data-l="pt">Este conteúdo está disponível apenas para maiores de 18 anos.</span><span data-l="en">This content is only available to adults of legal drinking age.</span></p>
+    <p class="leg"><span data-l="pt">Aprecie com moderação. Venda proibida para menores de 18 anos.</span><span data-l="en">Enjoy responsibly. Not for sale to minors.</span></p>
+  </div>
+</div>
+<script>(function(){var g=document.getElementById('idade'),r=document.documentElement,m=document.querySelector('main.app');
+g.classList.add(/^pt/i.test(navigator.language||'')?'pt':'en');
+if(r.classList.contains('idade-ok'))return; if(m)m.inert=true; g.querySelector('.sim').focus();
+g.querySelector('.sim').addEventListener('click',function(){try{localStorage.setItem('ko-idade',Date.now())}catch(e){}r.classList.add('idade-ok');if(m)m.inert=false});
+g.querySelector('.nao').addEventListener('click',function(){g.classList.add('recusou')});})()</script>
 <main class="app">
   <header class="top">
     <a class="brand" href="https://75lab.com.br" target="_blank" rel="noopener">75<em>LAB</em></a>
@@ -56,7 +86,7 @@
       <button type="button" data-modelo="p02" aria-pressed="false"><img src="p02-poster.webp?v=1" alt="" width="40" height="50"><span><b>P02 · Display Garrafa maior</b><small>122 × 46 × 223 cm</small></span></button>
       <button type="button" data-modelo="p03" aria-pressed="false"><img src="p03-poster.webp?v=1" alt="" width="40" height="50"><span><b>P03 · Display polionda</b><small>62 × 35 × 167 cm</small></span></button>
       <button type="button" data-modelo="p04" aria-pressed="false"><img src="p04-poster.webp?v=1" alt="" width="40" height="50"><span><b>P04 · Glorifier de balcão</b><small>54 × 24 × 58,5 cm</small></span></button>
-      <button type="button" data-modelo="p05" aria-pressed="false"><img src="p05-poster.webp?v=1" alt="" width="40" height="50"><span><b>P05 · Kit gôndola</b><small>faixa 100 × 14 cm + 2 stoppers</small></span></button>
+      <button type="button" data-modelo="p05" aria-pressed="false"><img src="p05-poster.webp?v=2" alt="" width="40" height="50"><span><b>P05 · Kit gôndola</b><small>faixa 100 × 14 cm + 2 stoppers</small></span></button>
     </div>
   </section>
 
@@ -114,7 +144,7 @@
       <a class="site" href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a>
   </section>
 
-  <footer class="foot">Projeto 75 LAB para Diageo · Ketel One Botanical · Medidas de referência · Visualização em realidade aumentada · <a href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a></footer>
+  <footer class="foot">Aprecie com moderação. Venda proibida para menores de 18 anos. · Projeto 75 LAB para Diageo · Ketel One Botanical · Medidas de referência · Visualização em realidade aumentada · <a href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a></footer>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
