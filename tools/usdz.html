@@ -16,6 +16,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
 
 const params = new URLSearchParams(location.search);
@@ -25,7 +26,9 @@ const out = document.getElementById('log');
 const log = (m) => { out.textContent += '\n' + m; };
 
 try {
-  const gltf = await new GLTFLoader().loadAsync(`/${slug}/${file}.glb`);
+  // (07/12/2026) os GLB publicados estão com Draco: o loader precisa do decodificador
+  const draco = new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(`/${slug}/${file}.glb`);
   const scene = gltf.scene;
 
   // O Quick Look não desenha o verso das faces: o prepare-glb.mjs já transformou as
