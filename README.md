@@ -51,6 +51,7 @@ A escala fica travada (`ar-scale="fixed"`): o cliente não consegue aumentar nem
 | `3maos-display-balcao/` | 3 Mãos, Display de balcão (polionda ou papelão, 3 peças numa faca): apresentação em `apresentacao/` com giro 360, abastecido, explodido e executivo | 29,6 × 21 × 16,3 cm |
 | `diageo-ketelone-botanical/` | Diageo, Ketel One Botanical: 5 peças de PDV numa página (`?modelo=p01` … `p05`), do Blender com material real (PBR), peças vazias, folhagem congelada e reduzida (`DIA001-ketelone/scripts/ar_export.py`) | de 54 × 24 × 58,5 cm (glorifier de balcão) a 122 × 46 × 223 cm (display garrafa maior) |
 | `bordon-alta-proteina/` | Friboi, Bordon Alta Proteína (FRI002): seis peças numa página (`?modelo=capa`, `ilha`, `chao`, `gravit`, `degrau`, `balcao`), peças vazias, GLB e USDZ gerados direto da geometria do projeto no MODO (`ar_geo.py` do Modo Cleitinho: PBR, sem luz assada) | de 32 × 46 × 36 cm (display de degraus) a 121 × 101 × 129 cm (capa pallet) |
+| `savencia-polenghi-profissional/` | Savencia, Polenghi Profissional (SAV044): display de chão de polionda para os cremes de 1 L (`?modelo=chao`), vazio, GLB e USDZ exportados do Blender da R03 aprovada (PBR, texturas até 2048) | 42,4 × 32 × 159,7 cm |
 
 > **Códice:** não havia arquivo 3D dos displays. Os modelos foram montados em three.js a partir dos renders
 > do deck comercial, com as texturas desenhadas em canvas (logotipo, painel perfurado, tela do pacote Media).
