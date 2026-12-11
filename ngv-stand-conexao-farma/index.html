@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://projetos.75lab.com.br/ar/ngv-stand-conexao-farma/">
 <meta property="og:title" content="Stand Conexão Farma 2027 · NGV Ecossistema">
 <meta property="og:description" content="Toque para entrar no stand em realidade aumentada, em tamanho real.">
-<meta property="og:image" content="https://projetos.75lab.com.br/ar/ngv-stand-conexao-farma/og.jpg?v=9">
+<meta property="og:image" content="https://projetos.75lab.com.br/ar/ngv-stand-conexao-farma/og.jpg?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,12 +29,6 @@
 <script>(function(){if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);var u=navigator.userAgent,m=/Android|iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);document.documentElement.classList.add(m?'is-mobile':'is-desktop')})()</script>
 <script type="module" src="../vendor/model-viewer.min.js"></script>
 <script defer src="../vendor/qrcode.min.js"></script>
-<script type="application/json" id="modelos">
-[
-  { "id": "preto", "nome": "stand com texto preto", "alt": "Stand da NGV Ecossistema na Conexão Farma 2027 em 3D, logos com o texto preto", "src": "display.glb?v=9", "ios": "display.usdz?v=9", "poster": "poster.webp?v=9" },
-  { "id": "branco", "nome": "stand com texto branco", "alt": "Stand da NGV Ecossistema na Conexão Farma 2027 em 3D, logos com o texto branco", "src": "display-b.glb?v=9", "ios": "display-b.usdz?v=9", "poster": "poster-b.webp?v=9" }
-]
-</script>
 <script type="module" src="../assets/ar.js?v=3"></script>
 </head>
 <body>
@@ -50,15 +44,11 @@
     <div class="dims" aria-label="Medidas">
       <span>Frente<b>8 m</b></span><span>Profundidade<b>5 m</b></span><span>Altura<b>3 m</b></span>
     </div>
-    <div class="modelos" role="group" aria-label="Escolha a cor do texto dos logos">
-      <button type="button" data-modelo="preto" aria-pressed="true" class="on"><img src="logo-preto.webp?v=9" alt="" width="40" height="50"><span><b>Texto preto</b><small>padrão da marca</small></span></button>
-      <button type="button" data-modelo="branco" aria-pressed="false"><img src="logo-branco.webp?v=9" alt="" width="40" height="50"><span><b>Texto branco</b><small>opção B</small></span></button>
-    </div>
   </section>
 
   <section class="stage">
     <model-viewer
-      src="display.glb?v=9" ios-src="display.usdz?v=9" poster="poster.webp?v=9"
+      src="display.glb?v=10" ios-src="display.usdz?v=10" poster="poster.webp?v=10"
       alt="Stand da NGV Ecossistema na Conexão Farma 2027 em 3D"
       ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" xr-environment
       camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="8deg"
@@ -124,10 +114,5 @@
   <footer class="foot">Projeto 75 LAB para NGV Ecossistema · Conexão Farma 2027 · Visualização em realidade aumentada · <a href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a></footer>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
-<script>
-// (09/12) o modo imersivo abre o mesmo modelo escolhido (texto preto ou branco)
-(function(){function at(){var b=document.querySelector('[data-modelo].on');var id=b?b.dataset.modelo:'preto';document.querySelectorAll('a.imersivo').forEach(function(a){a.href='imersivo.html'+(id==='branco'?'?modelo=branco':'')})}
-document.querySelectorAll('[data-modelo]').forEach(function(b){b.addEventListener('click',function(){setTimeout(at,0)})});setTimeout(at,0)})();
-</script>
 </body>
 </html>
