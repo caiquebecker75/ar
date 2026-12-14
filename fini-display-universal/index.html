@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Display Universal Fini | AR 75 LAB</title>
-<meta name="description" content="Veja o Display Universal da Fini em 3D e em realidade aumentada, em tamanho real: torre e ilha, na versão impressa e com placa de LED.">
+<meta name="description" content="Veja o Display Universal da Fini em 3D e em realidade aumentada, em tamanho real: torre, ilha e pequeno, impresso ou com placa de LED.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFF4F8">
 <meta property="og:type" content="website">
@@ -24,11 +24,15 @@
   /* cores da Fini */
   :root { --lime: #FF6FA8; --lime-d: #FE2E7A; --lime-s: #FFD6E5; --ink: #1E1466; --ink2: #4A4183; --ink3: #8C85B5; --rule: #F6D3E1; --paper: #FFF4F8; }
   h1 b { color: #FE2E7A; }
-  /* quatro modelos em dois grupos: cada faixa rola na horizontal no celular */
+  /* cinco modelos em três grupos: no celular viram uma faixa só, que rola na horizontal */
   .modelos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(172px, 1fr); max-width: none; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .modelos::-webkit-scrollbar { display: none; }
   .grupo { margin-top: 14px; }
   .grupo > h2 { font: 500 11px/1 Lexend, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin: 0 0 8px; }
+  .is-mobile .grupos { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  .is-mobile .grupos::-webkit-scrollbar { display: none; }
+  .is-mobile .grupo { flex: none; }
+  .is-mobile .modelos { grid-auto-columns: 196px; overflow: visible; }
   @media (min-width: 900px) { .is-desktop .modelos { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; max-width: 540px; } }
 </style>
 <script>(function(){if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);var u=navigator.userAgent,m=/Android|iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);document.documentElement.classList.add(m?'is-mobile':'is-desktop')})()</script>
@@ -38,10 +42,11 @@
 <!-- modelos desta página: o primeiro é o que abre sem ?modelo= -->
 <script type="application/json" id="modelos">
 [
-  { "id": "torre-impressa", "nome": "torre impressa", "alt": "Display Universal Fini, torre impressa, em 3D", "src": "torre-impressa.glb?v=1", "ios": "torre-impressa.usdz?v=1", "poster": "torre-impressa-poster.webp?v=1" },
-  { "id": "torre-led", "nome": "torre com LED", "alt": "Display Universal Fini, torre com LED, em 3D", "src": "torre-led.glb?v=1", "ios": "torre-led.usdz?v=1", "poster": "torre-led-poster.webp?v=1" },
-  { "id": "ilha-impressa", "nome": "ilha impressa", "alt": "Display Universal Fini, ilha impressa, em 3D", "src": "ilha-impressa.glb?v=1", "ios": "ilha-impressa.usdz?v=1", "poster": "ilha-impressa-poster.webp?v=1" },
-  { "id": "ilha-led", "nome": "ilha com LED", "alt": "Display Universal Fini, ilha com LED, em 3D", "src": "ilha-led.glb?v=1", "ios": "ilha-led.usdz?v=1", "poster": "ilha-led-poster.webp?v=1" }
+  { "id": "torre-impressa", "nome": "display", "alt": "Display Universal Fini, torre impressa, em 3D", "src": "torre-impressa.glb?v=3", "ios": "torre-impressa.usdz?v=3", "poster": "torre-impressa-poster.webp?v=2" },
+  { "id": "torre-led", "nome": "display", "alt": "Display Universal Fini, torre com LED, em 3D", "src": "torre-led.glb?v=3", "ios": "torre-led.usdz?v=3", "poster": "torre-led-poster.webp?v=2" },
+  { "id": "ilha-impressa", "nome": "display", "alt": "Display Universal Fini, ilha impressa, em 3D", "src": "ilha-impressa.glb?v=3", "ios": "ilha-impressa.usdz?v=3", "poster": "ilha-impressa-poster.webp?v=2" },
+  { "id": "ilha-led", "nome": "display", "alt": "Display Universal Fini, ilha com LED, em 3D", "src": "ilha-led.glb?v=3", "ios": "ilha-led.usdz?v=3", "poster": "ilha-led-poster.webp?v=2" },
+  { "id": "baixo-impresso", "nome": "display", "alt": "Display Universal Fini, pequeno, com metade da altura, em 3D", "src": "baixo-impresso.glb?v=1", "ios": "baixo-impresso.usdz?v=3", "poster": "baixo-impresso-poster.webp?v=2" }
 ]
 </script>
 </head>
@@ -55,19 +60,27 @@
   <section class="intro">
     <div class="eyebrow">Fini · Display Universal</div>
     <h1>Qual é a sua <b>Fini?</b></h1>
+    <div class="grupos">
     <div class="grupo">
       <h2>Torre</h2>
       <div class="modelos" role="group" aria-label="Torre">
-        <button type="button" data-modelo="torre-impressa" aria-pressed="true" class="on"><img src="torre-impressa-poster.webp?v=1" alt="" width="40" height="50"><span><b>Torre impressa</b><small>62 × 65 × 170 cm</small></span></button>
-        <button type="button" data-modelo="torre-led" aria-pressed="false"><img src="torre-led-poster.webp?v=1" alt="" width="40" height="50"><span><b>Torre com LED</b><small>62 × 65 × 170 cm</small></span></button>
+        <button type="button" data-modelo="torre-impressa" aria-pressed="true" class="on"><img src="torre-impressa-poster.webp?v=2" alt="" width="40" height="50"><span><b>Torre impressa</b><small>62 × 65 × 170 cm</small></span></button>
+        <button type="button" data-modelo="torre-led" aria-pressed="false"><img src="torre-led-poster.webp?v=2" alt="" width="40" height="50"><span><b>Torre com LED</b><small>62 × 65 × 170 cm</small></span></button>
       </div>
     </div>
     <div class="grupo">
       <h2>Ilha de 4 módulos</h2>
       <div class="modelos" role="group" aria-label="Ilha de 4 módulos">
-        <button type="button" data-modelo="ilha-impressa" aria-pressed="false"><img src="ilha-impressa-poster.webp?v=1" alt="" width="40" height="50"><span><b>Ilha impressa</b><small>111 × 112 × 170 cm</small></span></button>
-        <button type="button" data-modelo="ilha-led" aria-pressed="false"><img src="ilha-led-poster.webp?v=1" alt="" width="40" height="50"><span><b>Ilha com LED</b><small>111 × 112 × 170 cm</small></span></button>
+        <button type="button" data-modelo="ilha-impressa" aria-pressed="false"><img src="ilha-impressa-poster.webp?v=2" alt="" width="40" height="50"><span><b>Ilha impressa</b><small>111 × 112 × 170 cm</small></span></button>
+        <button type="button" data-modelo="ilha-led" aria-pressed="false"><img src="ilha-led-poster.webp?v=2" alt="" width="40" height="50"><span><b>Ilha com LED</b><small>111 × 112 × 170 cm</small></span></button>
       </div>
+    </div>
+    <div class="grupo">
+      <h2>Pequeno, metade da altura</h2>
+      <div class="modelos" role="group" aria-label="Pequeno, metade da altura">
+        <button type="button" data-modelo="baixo-impresso" aria-pressed="false"><img src="baixo-impresso-poster.webp?v=2" alt="" width="40" height="50"><span><b>Pequeno impresso</b><small>62 × 65 × 90 cm</small></span></button>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -128,5 +141,32 @@
   <footer class="foot">Projeto 75 LAB para a Fini · Visualização em realidade aumentada · <a href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a></footer>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
+<script>addEventListener('load',function(){setTimeout(function(){var g=document.querySelector('.grupos'),b=g&&g.querySelector('[aria-pressed="true"]');if(b)g.scrollLeft=Math.max(0,b.getBoundingClientRect().left-g.getBoundingClientRect().left+g.scrollLeft-60);},300);});</script>
+<script src="led/arte.js?v=1"></script>
+<script>
+/* o filme da placa de LED toca na tela do display, aqui na página e na realidade aumentada do Android.
+   No iPhone o filme já vai dentro do próprio arquivo .usdz. */
+(function () {
+  var mv = document.querySelector('model-viewer'), telas = [], pronto = null, t0 = performance.now();
+  var F = { torre: [47.5 / 128, 1536], ilha: [95.8 / 176, 2112] };                    // frente da testeira e largura da tela
+  function pinta() {
+    var t = (performance.now() - t0) / 1000;
+    telas.forEach(function (a) { var g = a.c.getContext('2d'); g.setTransform(1, 0, 0, -1, 0, a.c.height); Arte.led(g, a.c.width, a.c.height, t, a.tipo, a.fr); a.t.source.update(); });
+  }
+  mv.addEventListener('load', function () {
+    telas = []; var f = /(torre|ilha)-led\.glb/.exec(mv.src || ''); if (!f) return; f = F[f[1]];
+    (pronto || (pronto = Arte.carrega('led/'))).then(function () {
+      var novas = [];
+      [['LED-lateral', 'lateral', 384, 1344], ['LED-testeira', 'testeira', f[1], 192]].forEach(function (a) {
+        var m = mv.model && mv.model.materials.filter(function (x) { return x.name === a[0]; })[0]; if (!m) return;
+        var t = mv.createCanvasTexture(), c = t.source.element; c.width = a[2]; c.height = a[3];
+        m.emissiveTexture.setTexture(t); novas.push({ c: c, t: t, tipo: a[1], fr: f[0] });
+      });
+      if (novas.length) { mv.pause(); mv.currentTime = 0; telas = novas; pinta(); }
+    });
+  });
+  setInterval(function () { if (telas.length && !document.hidden) pinta(); }, 42);     // por tempo: na realidade aumentada o navegador para os quadros da página
+})();
+</script>
 </body>
 </html>
